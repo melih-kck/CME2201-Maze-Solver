@@ -26,6 +26,8 @@ Input      Cheapest path
 
 The route takes 8 moves and costs 9 units because the entrance also counts. The search visits 10 of the 14 vertices.
 
+![Weighted maze solution with a total cost of 9](docs/example.png)
+
 ## Maze format
 
 - Keep every row the same width. Use `#` for walls.

@@ -1,0 +1,31 @@
+name: Java checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: javac -encoding UTF-8 *.java
+      - name: Check console results
+        shell: bash
+        run: |
+          java Main data/maze.txt > paths.txt
+          test "$(grep -Fc 'Path length: 8 steps' paths.txt)" -eq 3
+          java Main data/weighted.txt > weighted.txt
+          grep -F 'Total cost: 9 (9 steps)' weighted.txt
+          grep -F 'Path length: 8 moves' weighted.txt
+          printf '# ###\n#####\n### #\n' > blocked.txt
+          java Main blocked.txt > blocked-result.txt
+          test "$(grep -Fc 'No path found.' blocked-result.txt)" -eq 3
+          printf '# #\n####\n' > invalid.txt
+          if java Main invalid.txt 2> error.txt; then exit 1; fi
+          grep -F 'Check the width of row 2' error.txt
