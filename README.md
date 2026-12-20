@@ -36,6 +36,21 @@ The route takes 8 moves and costs 9 units because the entrance also counts. The 
 
 Each result includes the vertex count, edge count and number of visited vertices.
 
+## JUnit 5 tests
+
+[MazeGraphTest.java](tests/MazeGraphTest.java) runs separately from the application. Tests compare the cheapest route with the shortest route, check repeated searches and unreachable exits, and reject malformed grids.
+
+Use JDK 17 and Bash (including Git Bash on Windows). From the repository root, run the following commands in a temporary copy if you want to keep build artifacts out of your working tree.
+
+```bash
+curl -fsSL --retry 3 -o junit.jar https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
+echo "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc  junit.jar" | sha256sum -c -
+javac -encoding UTF-8 -cp junit.jar -d test-classes *.java tests/*.java
+java -jar junit.jar execute --class-path test-classes --scan-class-path --fail-if-no-tests
+```
+
+GitHub Actions runs these tests alongside the existing console checks on pushes and pull requests.
+
 ## Course
 
 CME2201 - Data Structures, Assignment 2
